@@ -8,6 +8,7 @@ TagManager:
   - Camisa
   - Dedo
   - Pants
+  - Canasta
   layers:
   - Default
   - TransparentFX

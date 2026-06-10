@@ -5,14 +5,19 @@ public class ClasificadorRopa : MonoBehaviour
     [Header("Configuración de la Canasta")]
     [Tooltip("Escribe aquí la etiqueta exacta de la ropa que acepta (ej. Camisa o Pantalon)")]
     public string ropaAceptada;
-
+    public Mision misionManager;
     void OnTriggerEnter(Collider prenda)
     {
         // 1. Verificamos si el objeto que acaba de entrar es la ropa CORRECTA
         if (prenda.CompareTag(ropaAceptada))
         {
             Debug.Log("¡Correcto! Ropa guardada en la canasta indicada.");
-            
+
+            // LE AVISAMOS AL MANAGER:
+            if (misionManager != null)
+            {
+                misionManager.RegistrarRopaRecogida(ropaAceptada);
+            }
             // Aquí simulamos que la canasta "se traga" la ropa eliminándola de la escena
             Destroy(prenda.gameObject);
 
